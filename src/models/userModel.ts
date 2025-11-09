@@ -1,3 +1,5 @@
+import { v4 as uuidv4 } from 'uuid';
+
 export interface User {
   id: string;
   username: string;
@@ -15,7 +17,7 @@ export const userModel = {
 
   createUser: (userData: Omit<User, 'id'>): User => {
     const newUser: User = {
-      id: require('uuid').v4(),
+      id: uuidv4(),
       ...userData
     };
     users.push(newUser);
