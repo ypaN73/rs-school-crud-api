@@ -7,10 +7,12 @@
     "start:dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "start:prod": "npm run build && node dist/server.js",
     "start:multi": "npm run build && node dist/loadBalancer.js",
-    "build": "esbuild src/server.ts --bundle --platform=node --outfile=dist/server.js",
+    "build": "esbuild src/server.ts src/loadBalancer.ts --bundle --platform=node --outdir=dist",
     "test": "jest",
-    "lint": "eslint src/**/*.ts",
-    "format": "prettier --write src/**/*.ts"
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/**/*.ts tests/**/*.ts",
+    "format": "prettier --write src/**/*.ts tests/**/*.ts"
   },
   "repository": {
     "type": "git",
@@ -27,13 +29,13 @@
   "dependencies": {
     "cross-env": "^10.1.0",
     "dotenv": "^17.2.3",
-    "uuid": "^13.0.0"
+    "uuid": "^8.3.2"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^24.10.0",
     "@types/supertest": "^6.0.3",
-    "@types/uuid": "^10.0.0",
+    "@types/uuid": "^8.3.4",
     "@typescript-eslint/eslint-plugin": "^8.46.3",
     "@typescript-eslint/parser": "^8.46.3",
     "esbuild": "^0.27.0",
